@@ -38,6 +38,42 @@ svg{display:block}.ico{width:17px;height:17px;stroke:currentColor;fill:none;stro
 .buy-btn{width:100%;height:52px;margin:22px 0 13px;border-radius:9px;background:#ffd51d;color:#181818;font-size:17px;font-weight:600;opacity:.72}
 .terms{font-size:13px;line-height:1.45;color:#aaaab0}.terms a{color:#ffd51d}
 @media(max-width:360px){.quickbar .gift{flex:1.3}.quickbar .icon-tab{flex:.82}.quickbar .ico{width:17px;height:17px}.self-btn{padding:0 8px;font-size:12px}}
+
+.profile-page{display:none;padding:8px 12px 22px}
+.app[data-page="profile"] .quickbar,.app[data-page="profile"] .gift-page,.app[data-page="profile"] .stars-page{display:none}
+.app[data-page="profile"] .profile-page{display:block}
+.profile-head{display:flex;align-items:center;justify-content:space-between;margin:8px 0 18px}
+.back-profile{border-radius:22px;background:#09090d;padding:8px 13px;display:flex;gap:8px;align-items:center;font-size:13px}
+.profile-user{display:flex;align-items:center;gap:10px;margin:16px 0 20px}
+.profile-avatar{width:37px;height:37px;border-radius:9px;background:linear-gradient(145deg,#e58af0,#9c4bd0);border:2px solid #49344f}
+.profile-nick{font-size:17px;color:#ddd}
+.profile-tools{margin-left:auto;display:flex;gap:7px}
+.profile-tools button{width:37px;height:37px;border:1px solid #393941;background:#25252b;border-radius:9px;color:#aaa;display:grid;place-items:center}
+.profile-tools .ico{width:20px;height:20px}
+.stats-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+.stat-card{background:#202025;border:1px solid #34343b;border-radius:10px;padding:12px;display:flex;align-items:center;gap:11px;min-height:75px}
+.stat-symbol{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:900;background:#ffd21d;color:#181818}
+.stat-symbol.clover{background:none;color:#35df18;font-size:34px}
+.stat-value{font-size:21px}.stat-label{color:#85858e;font-size:12px;margin-top:3px}
+.security{display:flex;align-items:center;gap:11px;background:#202025;border:1px solid #34343b;border-radius:10px;padding:11px;margin-bottom:16px}
+.lockbox{width:39px;height:39px;border-radius:9px;background:#2c2c32;display:grid;place-items:center;color:#ddd}.security-main{font-size:15px}.security-sub{font-size:11px;color:#888;margin-top:3px}.security-status{margin-left:auto;color:#888;font-size:14px}
+.profile-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #303039;margin-bottom:13px}
+.profile-tabs button{background:transparent;color:#777;padding:11px 4px 10px;font-size:14px;border-bottom:2px solid transparent;display:flex;align-items:center;justify-content:center;gap:8px}
+.profile-tabs button.active{color:#eee;border-color:#eee}
+.profile-banner{height:41px;border-radius:9px;margin-bottom:14px;padding:0 12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(100deg,#ed65b9,#a58af2 55%,#f4c55a);font-size:14px;font-weight:900;color:#fff;text-align:center;white-space:nowrap;overflow:hidden}
+.balance-panel{padding:10px;background:linear-gradient(125deg,#39465d,#62415f 65%,#625b30);border:1px solid #5b5369;border-radius:11px;display:grid;grid-template-columns:1.05fr .95fr;gap:8px;margin-bottom:14px}
+.balance-main,.balance-mini{background:#ffffff18;border:1px solid #ffffff22;border-radius:9px;padding:11px;color:#ddd}
+.balance-main{grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;min-height:125px}
+.balance-diamond{color:#ffd21d;font-size:25px}.balance-num{font-size:25px;margin-top:8px}.balance-caption{font-size:16px;color:#c3bdcb}
+.balance-mini{display:flex;align-items:center;justify-content:space-between;font-size:14px;min-height:56px}
+.balance-mini span:first-child{color:#d2cbd8}
+.history{border:1px solid #34343b;border-radius:10px;background:#1b1b20;overflow:hidden}
+.history-title{padding:13px;border-bottom:1px solid #303039;color:#85858d;font-size:14px;display:flex;justify-content:space-between}
+.history-empty{min-height:245px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.clock-icon{width:75px;height:75px;border-radius:50%;background:#666;display:grid;place-items:center;color:#242429;font-size:48px;margin-bottom:20px}
+.history-empty strong{font-size:22px;font-weight:500}.history-empty p{font-size:15px;color:#777;margin:12px 0 0;max-width:270px}
+.profile-page .ico{width:19px;height:19px}
+
 </style>
 </head>
 <body>
@@ -62,7 +98,7 @@ svg{display:block}.ico{width:17px;height:17px;stroke:currentColor;fill:none;stro
 </svg>
 <main class="app">
 <div class="top"><span>07:08</span><span class="status-icons"><svg class="ico"><use href="#i-grid"/></svg><svg class="ico"><use href="#i-wallet"/></svg><svg class="ico"><use href="#i-star"/></svg></span></div>
-<header class="brandbar"><div class="brand">MRKT <span class="verified"></span></div><div class="avatar"><span class="tiny">DEMO MODE</span><div class="avatar-icon">M</div><button class="tool" aria-label="Меню"><svg class="ico"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div></header>
+<header class="brandbar"><div class="brand">MRKT <span class="verified"></span></div><div class="avatar"><span class="tiny">DEMO MODE</span><button class="avatar-icon" id="profileOpen" aria-label="Открыть профиль">M</button><button class="tool" aria-label="Меню"><svg class="ico"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div></header>
 <div class="quickbar"><div class="quickgroup"><button class="gift active" data-page="gifts" aria-label="Подарки"><svg class="ico"><use href="#i-gift"/></svg><span>Подарки</span></button><button class="icon-tab" data-page="stars" aria-label="Звезды"><svg class="ico"><use href="#i-star-solid"/></svg></button><button class="icon-tab" aria-label="Избранные карты"><svg class="ico"><use href="#i-heart-card"/></svg></button><button class="icon-tab" aria-label="Telegram"><svg class="ico"><use href="#i-telegram"/></svg></button></div><button class="cart" aria-label="Корзина"><svg class="ico"><use href="#i-cart"/></svg></button></div>
 <div class="gift-page">
 <div class="searchrow"><label class="search"><svg class="ico"><use href="#i-search"/></svg><input id="search" placeholder="Поиск по разделам"></label><button class="feed" id="feed"><svg class="ico"><use href="#i-feed"/></svg>Лента</button></div>
@@ -87,6 +123,18 @@ svg{display:block}.ico{width:17px;height:17px;stroke:currentColor;fill:none;stro
   <button class="buy-btn" type="button">Купить</button>
   <div class="terms">Покупая Звезды или Премиум, вы соглашаетесь с нашими <a>Условиями использования</a>, и подтверждаете, что вы не резидент США</div>
 </section>
+
+<section class="profile-page">
+  <div class="profile-head"><button class="back-profile" id="profileBack"><svg class="ico"><path d="m15 18-6-6 6-6M9 12h12"/></svg>Назад</button><div class="profile-tools"><button aria-label="Свернуть"><svg class="ico"><path d="m6 9 6 6 6-6"/></svg></button><button aria-label="Меню"><svg class="ico"><path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3"/></svg></button></div></div>
+  <div class="profile-user"><div class="profile-avatar"></div><div class="profile-nick">baxwed</div><div class="profile-tools"><button aria-label="New year">❄</button><button aria-label="Баланс">♙</button><button aria-label="Уведомления">◀</button><button aria-label="Меню">☰</button></div></div>
+  <div class="stats-row"><div class="stat-card"><div class="stat-symbol">M</div><div><div class="stat-value">0</div><div class="stat-label">MRKT Points</div></div></div><div class="stat-card"><div class="stat-symbol clover">♣</div><div><div class="stat-value">0</div><div class="stat-label">Lucky Cards</div></div></div></div>
+  <div class="security"><div class="lockbox"><svg class="ico"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><div><div class="security-main">Безопасность</div><div class="security-sub">2FA</div></div><div class="security-status">Выкл.　›</div></div>
+  <div class="profile-tabs"><button class="active" data-profile-tab="gifts">♙ Подарки</button><button data-profile-tab="skins">♟ CS2-скины</button></div>
+  <div class="profile-banner">БЕСПЛАТНЫЙ ВЫВОД ПОДАРКОВ ✦</div>
+  <div class="balance-panel"><div class="balance-main"><div class="balance-diamond">◆</div><div><div class="balance-num">0</div><div class="balance-caption">Баланс GRAM</div></div></div><div class="balance-mini"><span>▤　Ордера</span><span>0</span></div><div class="balance-mini"><span>✿　Офферы</span><span>0</span></div></div>
+  <div class="history"><div class="history-title">ИСТОРИЯ <span>›</span></div><div class="history-empty"><div class="clock-icon">◷</div><strong>Истории пока нет</strong><p>Вся история вашей активности появится здесь</p></div></div>
+</section>
+
 <nav class="bottom"><button class="nav active"><svg class="ico"><use href="#i-home"/></svg>Главная</button><button class="nav"><svg class="ico"><use href="#i-grid"/></svg>Разделы</button><button class="nav"><svg class="ico"><use href="#i-play"/></svg>Play Hub</button><button class="nav"><svg class="ico"><use href="#i-star"/></svg>Избранное</button><button class="nav"><svg class="ico"><use href="#i-user"/></svg>Профиль</button></nav>
 <div class="toast" id="toast"></div>
 </main>
@@ -96,7 +144,11 @@ const cards=[...document.querySelectorAll('.demo-card')];const search=document.q
 function toast(t){const el=document.querySelector('#toast');el.textContent=t;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),1800)}
 function render(){const q=search.value.toLowerCase();cards.forEach(card=>{const name=card.querySelector('.name').textContent.toLowerCase();const desc=card.querySelector('.desc').textContent.toLowerCase();const kind=card.querySelector('.art-label').textContent.toLowerCase();const match=(!q||name.includes(q)||desc.includes(q)||kind.includes(q))&&(filter==='Все'||name.includes(filter.toLowerCase())||kind.includes(filter.toLowerCase())||(filter==='Игры'&&name.includes('play')));card.hidden=!match})}
 search.addEventListener('input',render);document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');filter=b.dataset.filter;render()});
-document.querySelectorAll('.quickbar button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.quickbar button').forEach(x=>x.classList.remove('active'));b.classList.add('active');const page=b.dataset.page;if(page){document.querySelector('.app').dataset.page=page}});
+function setPage(page){document.querySelector('.app').dataset.page=page;document.querySelectorAll('.quickbar button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));}
+document.querySelectorAll('.quickbar button').forEach(b=>b.onclick=()=>{const page=b.dataset.page;if(page)setPage(page)});
+document.querySelector('#profileOpen').onclick=()=>setPage('profile');
+document.querySelector('#profileBack').onclick=()=>setPage('gifts');
+document.querySelectorAll('[data-profile-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-profile-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelector('.profile-banner').textContent=b.dataset.profileTab==='gifts'?'БЕСПЛАТНЫЙ ВЫВОД ПОДАРКОВ ✦':'CS2-СКИНЫ';});
 document.querySelectorAll('.choice').forEach(choice=>choice.addEventListener('click',()=>{document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));choice.classList.add('selected')}));
 document.querySelectorAll('.preset').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.preset').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');document.querySelector('#amount').value=btn.dataset.amount}));
 document.querySelector('#amount').addEventListener('input',()=>document.querySelectorAll('.preset').forEach(x=>x.classList.toggle('selected',x.dataset.amount===document.querySelector('#amount').value)));
