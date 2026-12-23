@@ -40,6 +40,13 @@ svg{display:block}.ico{width:17px;height:17px;stroke:currentColor;fill:none;stro
 @media(max-width:360px){.quickbar .gift{flex:1.3}.quickbar .icon-tab{flex:.82}.quickbar .ico{width:17px;height:17px}.self-btn{padding:0 8px;font-size:12px}}
 
 .profile-page{display:none;padding:8px 12px 22px}
+.playhub-page{display:none;padding:22px 16px;min-height:calc(100dvh - 150px);text-align:center}
+.app[data-page="playhub"] .quickbar,.app[data-page="playhub"] .gift-page,.app[data-page="playhub"] .stars-page,.app[data-page="playhub"] .profile-page{display:none}
+.app[data-page="playhub"] .playhub-page{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.playhub-empty-icon{width:76px;height:76px;border-radius:22px;background:#25252d;border:1px solid #393943;display:grid;place-items:center;color:#aaa;margin-bottom:18px}
+.playhub-empty-icon .ico{width:38px;height:38px}
+.playhub-page h2{font-size:21px;font-weight:650;margin:0 0 8px}
+.playhub-page p{font-size:14px;color:#858590;margin:0;max-width:260px;line-height:1.5}
 .app[data-page="profile"] .quickbar,.app[data-page="profile"] .gift-page,.app[data-page="profile"] .stars-page{display:none}
 .app[data-page="profile"] .profile-page{display:block}
 .profile-head{display:flex;align-items:center;justify-content:space-between;margin:8px 0 18px}
@@ -188,7 +195,7 @@ svg{display:block}.ico{width:17px;height:17px;stroke:currentColor;fill:none;stro
   <div class="history"><div class="history-title">ИСТОРИЯ <span>›</span></div><div class="history-empty"><div class="clock-icon"><svg class="ico"><use href="#i-clock"/></svg></div><strong>Истории пока нет</strong><p>Вся история вашей активности появится здесь</p></div></div>
 </section>
 
-<nav class="bottom"><button class="nav active"><svg class="ico"><use href="#i-home"/></svg>Главная</button><button class="nav"><svg class="ico"><use href="#i-grid"/></svg>Разделы</button><button class="nav"><svg class="ico"><use href="#i-play"/></svg>Play Hub</button><button class="nav"><svg class="ico"><use href="#i-star"/></svg>Избранное</button><button class="nav"><svg class="ico"><use href="#i-user"/></svg>Профиль</button></nav>
+<nav class="bottom"><button class="nav active" data-nav-page="gifts"><svg class="ico"><use href="#i-home"/></svg>Главная</button><button class="nav" data-nav-page="sections"><svg class="ico"><use href="#i-grid"/></svg>Разделы</button><button class="nav" data-nav-page="playhub"><svg class="ico"><use href="#i-play"/></svg>Play Hub</button><button class="nav" data-nav-page="favorites"><svg class="ico"><use href="#i-star"/></svg>Избранное</button><button class="nav" data-nav-page="profile"><svg class="ico"><use href="#i-user"/></svg>Профиль</button></nav>
 <div class="toast" id="toast"></div>
 </main>
 <section class="splash" id="splash"><div class="snow"></div><div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="logoMark"><span>MRKT</span></div><h1>THE BIGGEST<br>MARKETPLACE</h1><div class="loadline"></div></section>
@@ -213,7 +220,7 @@ document.querySelectorAll('[data-profile-tab]').forEach(b=>b.onclick=()=>{docume
 document.querySelectorAll('.choice').forEach(choice=>choice.addEventListener('click',()=>{document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));choice.classList.add('selected')}));
 document.querySelectorAll('.preset').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.preset').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');document.querySelector('#amount').value=btn.dataset.amount}));
 document.querySelector('#amount').addEventListener('input',()=>document.querySelectorAll('.preset').forEach(x=>x.classList.toggle('selected',x.dataset.amount===document.querySelector('#amount').value)));
-document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));b.classList.add('active')});
+document.querySelectorAll('.nav[data-nav-page]').forEach(b=>b.onclick=()=>{const page=b.dataset.navPage;if(page==='profile'){setPage('profile')}else if(page==='playhub'){setPage('playhub')}else if(page==='gifts'){setPage('gifts')}else{setPage(page);const label=page==='sections'?'Разделы':'Избранное';document.querySelector('.playhub-page').innerHTML='<div class="playhub-empty-icon"><svg class="ico"><use href="#i-grid"/></svg></div><h2>'+label+'</h2><p>Раздел пока пуст</p>';document.querySelector('.playhub-page').style.display='flex';document.querySelector('.playhub-page').style.flexDirection='column';document.querySelector('.playhub-page').style.alignItems='center';document.querySelector('.playhub-page').style.justifyContent='center';}});
 document.querySelector('#feed').onclick=()=>toast('Демо-лента пока пуста');document.querySelectorAll('.open-demo').forEach(b=>b.onclick=()=>toast('Раздел доступен в демонстрационном режиме'));
 window.addEventListener('load',()=>setTimeout(()=>document.querySelector('#splash').classList.add('hide'),1900));render();
 </script>
