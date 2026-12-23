@@ -74,6 +74,28 @@ svg{display:block}.ico{width:17px;height:17px;stroke:currentColor;fill:none;stro
 .history-empty strong{font-size:22px;font-weight:500}.history-empty p{font-size:15px;color:#777;margin:12px 0 0;max-width:270px}
 .profile-page .ico{width:19px;height:19px}
 
+
+.gift-filters{display:flex;align-items:center;gap:6px;padding:8px 10px 13px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;position:relative}
+.gift-filters::-webkit-scrollbar{display:none}
+.gift-filters .filter-btn{height:38px;flex:none;padding:0 12px;border-radius:9px;background:#25252b;border:1px solid #292930;color:#c5c5cc;display:flex;align-items:center;gap:8px;font-size:13px}
+.gift-filters .filter-btn .ico{width:17px;height:17px}
+.gift-filters .filter-btn.active{background:#393940;border-color:#55555e;color:#f1f1f4}
+.gift-filters .filter-btn.toggle-on{background:#3a3341;border-color:#a66acb;color:#e8c5fa}
+.gift-filters .filter-btn.settings,.gift-filters .filter-btn.sort{width:42px;justify-content:center;padding:0}
+.gift-filters .filter-btn.settings{margin-right:1px}
+.filter-wrap{position:relative;flex:none}
+.filter-menu{display:none;position:absolute;top:43px;left:0;min-width:170px;max-width:230px;padding:7px;background:#25252c;border:1px solid #45454f;border-radius:10px;box-shadow:0 12px 30px #000b;z-index:15;white-space:normal}
+.filter-wrap.open .filter-menu{display:block}
+.filter-menu button{width:100%;text-align:left;background:transparent;color:#d0d0d7;border-radius:7px;padding:9px 10px;font-size:13px}
+.filter-menu button:active,.filter-menu button.chosen{background:#403648;color:#e8c5fa}
+.filter-menu .menu-title{font-size:10px;color:#85858f;padding:5px 9px 7px;text-transform:uppercase;letter-spacing:.5px}
+.filter-menu .menu-note{font-size:11px;color:#888;padding:7px 9px}
+.filter-settings-panel{display:none;margin:0 10px 12px;padding:12px;background:#202027;border:1px solid #3a3a43;border-radius:10px}
+.filter-settings-panel.open{display:block}
+.settings-line{display:flex;align-items:center;justify-content:space-between;padding:7px 0;color:#c5c5cc;font-size:12px}
+.settings-line input{accent-color:#b66be1;width:17px;height:17px}
+.filter-selection{font-size:10px;color:#85858f;padding:0 11px 8px;display:none}
+
 </style>
 </head>
 <body>
@@ -101,7 +123,27 @@ svg{display:block}.ico{width:17px;height:17px;stroke:currentColor;fill:none;stro
 <div class="quickbar"><div class="quickgroup"><button class="gift active" data-page="gifts" aria-label="Подарки"><svg class="ico"><use href="#i-gift"/></svg><span>Подарки</span></button><button class="icon-tab" data-page="stars" aria-label="Звезды"><svg class="ico"><use href="#i-star-solid"/></svg></button><button class="icon-tab" aria-label="Избранные карты"><svg class="ico"><use href="#i-heart-card"/></svg></button><button class="icon-tab" aria-label="Telegram"><svg class="ico"><use href="#i-telegram"/></svg></button></div><button class="cart" aria-label="Корзина"><svg class="ico"><use href="#i-cart"/></svg></button></div>
 <div class="gift-page">
 <div class="searchrow"><label class="search"><svg class="ico"><use href="#i-search"/></svg><input id="search" placeholder="Поиск по разделам"></label><button class="feed" id="feed"><svg class="ico"><use href="#i-feed"/></svg>Лента</button></div>
-<div class="filters" id="filters"><button class="selected" data-filter="Все">Все</button><button data-filter="Обзор">Обзор</button><button data-filter="Инструменты">Инструменты</button><button data-filter="Игры">Игры</button><button data-filter="Профиль">Профиль</button><button data-filter="Другое">Другое</button></div>
+
+<div class="gift-filters" id="giftFilters">
+ <button class="filter-btn settings" id="filterSettings" aria-label="Настройки фильтров"><svg class="ico"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 3v6M15 9v6M10 15v6"/></svg></button>
+ <div class="filter-wrap"><button class="filter-btn dropdown-trigger" data-menu="type">NFT <svg class="ico"><path d="m6 9 6 6 6-6"/></svg></button><div class="filter-menu" data-menu-panel="type"><div class="menu-title">Тип</div><button class="chosen">NFT</button><button>Подарки</button><button>Все типы</button></div></div>
+ <div class="filter-wrap"><button class="filter-btn dropdown-trigger" data-menu="model">Модель <svg class="ico"><path d="m6 9 6 6 6-6"/></svg></button><div class="filter-menu" data-menu-panel="model"><div class="menu-title">Модель</div><button>Все модели</button><button>Редкие</button><button>Классические</button><button>Лимитированные</button></div></div>
+ <div class="filter-wrap"><button class="filter-btn dropdown-trigger" data-menu="background">Фон <svg class="ico"><path d="m6 9 6 6 6-6"/></svg></button><div class="filter-menu" data-menu-panel="background"><div class="menu-title">Фон</div><button>Любой фон</button><button>Светлый</button><button>Тёмный</button><button>Градиентный</button></div></div>
+ <button class="filter-btn toggle-filter" data-toggle="hot">HOT <span>♨</span></button>
+ <button class="filter-btn toggle-filter" data-toggle="new">NEW <span>✦</span></button>
+ <button class="filter-btn toggle-filter" data-toggle="unlisted">Не размещён</button>
+ <div class="filter-wrap"><button class="filter-btn dropdown-trigger" data-menu="symbol">Символ <svg class="ico"><path d="m6 9 6 6 6-6"/></svg></button><div class="filter-menu" data-menu-panel="symbol"><div class="menu-title">Символ</div><button>Любой символ</button><button>Звезда</button><button>Сердце</button><button>Кристалл</button><button>Без символа</button></div></div>
+ <div class="filter-wrap"><button class="filter-btn dropdown-trigger" data-menu="price">Цена <svg class="ico"><path d="m6 9 6 6 6-6"/></svg></button><div class="filter-menu" data-menu-panel="price"><div class="menu-title">Цена</div><button>Любая цена</button><button>По возрастанию</button><button>По убыванию</button><button>До 100 ⭐</button><button>100–500 ⭐</button><button>От 500 ⭐</button></div></div>
+ <div class="filter-wrap"><button class="filter-btn dropdown-trigger" data-menu="tags">Теги <svg class="ico"><path d="m6 9 6 6 6-6"/></svg></button><div class="filter-menu" data-menu-panel="tags"><div class="menu-title">Теги</div><button>Все теги</button><button>Популярное</button><button>Коллекция</button><button>Анимированный</button></div></div>
+ <div class="filter-wrap"><button class="filter-btn sort" data-menu="sort" aria-label="Сортировка"><svg class="ico"><path d="M4 6h16M4 12h11M4 18h6"/></svg></button><div class="filter-menu" data-menu-panel="sort"><div class="menu-title">Сортировка</div><button>По умолчанию</button><button>Сначала новые</button><button>Сначала популярные</button><button>Цена: сначала дешевле</button><button>Цена: сначала дороже</button></div></div>
+</div>
+<div class="filter-settings-panel" id="filterSettingsPanel">
+ <div class="settings-line"><span>Показывать только доступные</span><input type="checkbox" checked></div>
+ <div class="settings-line"><span>Учитывать редкость</span><input type="checkbox"></div>
+ <div class="settings-line"><span>Скрыть просмотренные</span><input type="checkbox"></div>
+ <button id="resetFilters" class="filter-btn" style="margin-top:7px;width:100%;justify-content:center">Сбросить фильтры</button>
+</div>
+
 
 
 </div>
@@ -142,7 +184,15 @@ svg{display:block}.ico{width:17px;height:17px;stroke:currentColor;fill:none;stro
 const cards=[...document.querySelectorAll('.demo-card')];const search=document.querySelector('#search');let filter='Все';
 function toast(t){const el=document.querySelector('#toast');el.textContent=t;el.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.remove('show'),1800)}
 function render(){const q=search.value.toLowerCase();cards.forEach(card=>{const name=card.querySelector('.name').textContent.toLowerCase();const desc=card.querySelector('.desc').textContent.toLowerCase();const kind=card.querySelector('.art-label').textContent.toLowerCase();const match=(!q||name.includes(q)||desc.includes(q)||kind.includes(q))&&(filter==='Все'||name.includes(filter.toLowerCase())||kind.includes(filter.toLowerCase())||(filter==='Игры'&&name.includes('play')));card.hidden=!match})}
-search.addEventListener('input',render);document.querySelectorAll('#filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');filter=b.dataset.filter;render()});
+
+search.addEventListener('input',render);
+document.querySelectorAll('.dropdown-trigger,.filter-btn.sort').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();const wrap=btn.closest('.filter-wrap');document.querySelectorAll('.filter-wrap.open').forEach(x=>{if(x!==wrap)x.classList.remove('open')});wrap.classList.toggle('open')}));
+document.querySelectorAll('.filter-menu button').forEach(item=>item.addEventListener('click',()=>{const menu=item.closest('.filter-menu');menu.querySelectorAll('button').forEach(x=>x.classList.remove('chosen'));item.classList.add('chosen');const wrap=item.closest('.filter-wrap');const trigger=wrap.querySelector('.filter-btn');if(trigger){const label=trigger.childNodes[0];if(label&&label.nodeType===3)label.textContent=item.textContent+' ';trigger.classList.add('active')}wrap.classList.remove('open')}));
+document.querySelectorAll('.toggle-filter').forEach(btn=>btn.addEventListener('click',()=>btn.classList.toggle('toggle-on')));
+document.querySelector('#filterSettings').addEventListener('click',()=>{document.querySelector('#filterSettingsPanel').classList.toggle('open');document.querySelector('#filterSettings').classList.toggle('active')});
+document.querySelector('#resetFilters').addEventListener('click',()=>{document.querySelectorAll('.toggle-filter').forEach(x=>x.classList.remove('toggle-on'));document.querySelectorAll('.filter-wrap').forEach(w=>{w.classList.remove('open');w.querySelectorAll('.filter-menu button').forEach((b,i)=>b.classList.toggle('chosen',i===1));const t=w.querySelector('.filter-btn');if(t){t.classList.remove('active');const label=t.childNodes[0];if(label&&label.nodeType===3){const key=t.dataset.menu;label.textContent=({type:'NFT',model:'Модель',background:'Фон',symbol:'Символ',price:'Цена',tags:'Теги',sort:''})[key]||''}}});document.querySelector('#filterSettingsPanel').classList.remove('open');});
+document.addEventListener('click',e=>{if(!e.target.closest('.filter-wrap'))document.querySelectorAll('.filter-wrap.open').forEach(x=>x.classList.remove('open'))});
+
 function setPage(page){document.querySelector('.app').dataset.page=page;document.querySelectorAll('.quickbar button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));}
 document.querySelectorAll('.quickbar button').forEach(b=>b.onclick=()=>{const page=b.dataset.page;if(page)setPage(page)});
 document.querySelector('#profileOpen').onclick=()=>setPage('profile');
